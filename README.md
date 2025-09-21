@@ -155,9 +155,6 @@ notes, and CI examples.
 
 ---
 
-If you'd like, I can also:
-- Add a `requirements.txt` file by freezing your environment.
-- Add GitHub Actions workflows for CI.
-- Publish `docs/` via GitHub Pages.
 
-Feel free to tell me which of those you'd like me to add next.
+
+
