@@ -780,8 +780,5 @@ sudo systemctl restart nginx
 
 ---
 
-If you want this file split into multiple pages under `docs/` (Models.md,
-Deployment.md, etc.), I can split it and add a small table-of-contents index.
-Additionally, I can open a PR on your repository with these docs if you'd like
-review before merging.
+
 
