@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Campus Canteen</title>
+    
+    <link rel="stylesheet" href="{% static 'home/css/home.css' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="container">
+        <div class="welcome-card">
+            
+            <!-- University Logo -->
+            <img src="{% static 'home/image/xup.webp' %}" alt="University Logo" class="logo">
+
+            <header class="welcome-header">
+                <h1>Campus Canteen</h1>
+                <p>Skip the queue, order your next meal online.</p>
+            </header>
+
+            <div class="action-buttons">
+                <a href="{% url 'itemlist' %}" class="btn btn-primary">Explore Menu</a>
+                <a href="{% url 'login' %}" class="btn btn-secondary">Login or Register</a>
+            </div>
+
+            <!-- Footer Quote -->
+            <footer class="card-footer">
+                <p class="quote">"Good food is the foundation of genuine happiness."</p>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

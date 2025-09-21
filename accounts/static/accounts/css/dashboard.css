@@ -1,0 +1,144 @@
+/* --- Admin Dashboard Theme with Background --- */
+
+body {
+     font-family: 'Inter', sans-serif;
+    /* Corrected the path to the background image using a relative URL */
+    background: url("../images/bg2.png") no-repeat center center/cover;
+    color: #333;
+    margin: 0;
+    /* Ensures the background image is fixed during scroll on long pages */
+    background-attachment: fixed;; 
+}
+
+/* This overlay adds a slight tint to the background, helping text stand out */
+.dashboard-container {
+    padding: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: rgba(240, 244, 248, 0.6); /* Semi-transparent light overlay */
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Header Section */
+.dashboard-header {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+    color: #1a202c; /* Darker text for readability against the light overlay */
+}
+
+.dashboard-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.dashboard-header p {
+    font-size: 1.1rem;
+    color: #4a5568;
+}
+
+/* Logout Button */
+.btn-logout {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #e53e3e; /* Red for logout */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: #c53030; /* Darker red on hover */
+}
+
+.btn-logout svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Main content area with the cards */
+.card-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Allows cards to wrap on smaller screens */
+}
+
+/* "Frosted Glass" Card Styling */
+.card {
+    background: rgba(255, 255, 255, 0.8); /* Semi-transparent white for the frosted effect */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    width: 100%;
+    max-width: 300px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    border-color: rgba(66, 153, 225, 0.8);
+}
+
+.card-icon {
+    width: 60px;
+    height: 60px;
+    background-color: #ebf8ff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.card-icon svg {
+    width: 28px;
+    height: 28px;
+    color: #3182ce;
+}
+
+.card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #2d3748;
+}
+
+.card p {
+    font-size: 1rem;
+    color: #4a5568;
+    line-height: 1.5;
+}
+
+/* Responsive Design for smaller screens */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 20px;
+        background-color: rgba(240, 244, 248, 0.8); /* More opaque on mobile for readability */
+    }
+
+    .dashboard-header {
+        text-align: left;
+    }
+
+    .btn-logout {
+        position: static;
+        margin-top: 20px;
+        width: fit-content;
+    }
+}

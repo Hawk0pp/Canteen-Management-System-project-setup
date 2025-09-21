@@ -1,0 +1,130 @@
+/* General Body Styling */
+body {
+    /* Using the 'Inter' font we linked in the HTML for a cleaner look */
+    font-family: 'Inter', sans-serif;
+    
+    /* A slightly softer, more modern gradient */
+    background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+    
+    /* Flexbox properties to perfectly center the content */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333; /* Default text color */
+}
+
+/* The main card holding the content */
+.welcome-card {
+    background: white;
+    padding: 40px 50px;
+    border-radius: 20px; /* Softer, more modern corners */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 450px; /* Ensures the card doesn't get too wide on large screens */
+    
+    /* Adds a subtle animation when the page loads */
+    transform: translateY(-10px);
+    animation: float-in 0.6s ease-out forwards;
+}
+
+/* Styling for the University Logo */
+.logo {
+    width: 100px; /* Adjust size as needed */
+    height: auto; /* Maintain aspect ratio */
+    margin-bottom: 20px; /* Space between logo and title */
+}
+
+/* Header section with title and tagline */
+.welcome-header h1 {
+    font-size: 2.5rem; /* Larger, more impactful title */
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome-header p {
+    font-size: 1rem;
+    color: #666; /* Lighter color for the subtitle */
+    margin-bottom: 30px;
+}
+
+/* Container for the action buttons */
+.action-buttons {
+    display: flex;
+    flex-direction: column; /* Stacks buttons vertically on mobile */
+    gap: 15px; /* Adds space between the buttons */
+}
+
+/* Base styles for all buttons */
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border: 2px solid transparent; /* Prevents jumping on hover */
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Primary button style for 'Explore Menu' */
+.btn-primary {
+    background-color: #2a9df4;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1a8ce0;
+    /* Lifts the button slightly on hover for a 3D effect */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Secondary button style for 'Login or Register' */
+.btn-secondary {
+    background-color: #f0f4f8; /* A light, neutral background */
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background-color: #e1e8f0;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Styling for the footer and quote */
+.card-footer {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee; /* A subtle separator line */
+}
+
+.quote {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #888;
+    margin: 0; /* Remove default paragraph margin */
+}
+
+/* A simple keyframe animation for the card appearing */
+@keyframes float-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Media query for larger screens (like desktops) */
+@media (min-width: 768px) {
+    .action-buttons {
+        flex-direction: row; /* Places buttons side-by-side on larger screens */
+        justify-content: center;
+    }
+}

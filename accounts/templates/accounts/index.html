@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("canteen.png")no-repeat; /* background image */
+            /* background-repeat: no-repeat; */
+            background-position: center;
+            background-size: cover; /* make it cover full screen */
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        /* overlay to make text/cards readable */
+        .overlay {
+            background: none;
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .card-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 50px;
+            flex-wrap: wrap; /* responsive on smaller screens */
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 220px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card a {
+            text-decoration: none;
+            color: white;
+            background: #007BFF;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #0b25ed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="overlay">
+        <h1>Welcome, Admin</h1>
+        <div class="card-container">
+            <div class="card">
+                <h2>Menu</h2>
+                <p>Manage menu items</p>
+                <a href="menu.html">Go</a>
+            </div>
+            <div class="card">
+                <h2>Orders</h2>
+                <p>View and update orders</p>
+                <a href="orders.html">Go</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

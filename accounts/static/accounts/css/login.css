@@ -1,0 +1,185 @@
+/* --- New Login Page Theme --- */
+
+body {
+    font-family: 'Inter', sans-serif;
+    /* A new, sophisticated gradient for the background */
+    background: linear-gradient(120deg, #a18cd1 0%, #fbc2eb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+/* Main card for the login form */
+.login-card {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    width: 90%;
+    max-width: 400px;
+    animation: float-in 0.6s ease-out forwards;
+    position: relative; /* This is crucial for positioning the home button */
+}
+
+.logo {
+    width: 90px;
+    height: auto;
+    /* Added top margin to give space for the home button */
+    margin-top: 20px; 
+    margin-bottom: 20px;
+}
+
+.login-header {
+    margin-bottom: 20px;
+}
+
+.login-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.login-header p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Form Styling */
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    text-align: left;
+    position: relative; /* Needed for the toggle icon positioning */
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    /* Updated focus color to match the new theme */
+    border-color: #8e44ad;
+    box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+}
+
+/* Login Button with the new theme color */
+.btn-login {
+    background-color: #8e44ad; /* A strong purple */
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: #732d91; /* A slightly darker purple for hover */
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Footer link to Sign Up page */
+.card-footer {
+    margin-top: 30px;
+    font-size: 0.9rem;
+}
+
+.card-footer a {
+    color: #8e44ad; /* Link color matches the new theme */
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.card-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Styles for your password toggle */
+.password-container .toggle-password {
+    position: absolute;
+    right: 15px;
+    bottom: 12px; 
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #555;
+    user-select: none;
+}
+
+/* Keyframe animation */
+@keyframes float-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Corrected Home Button Styles --- */
+.btn-home {
+    /* This positions the button relative to the login-card */
+    position: absolute; 
+    /* Aligns it to the top-left corner with some padding */
+    top: 25px;
+    left: 25px;
+    text-decoration: none;
+    color: #888;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #f0f4f8;
+    transition: all 0.3s ease;
+}
+
+.btn-home:hover {
+    background-color: #e1e8f0;
+    color: #333;
+}
+
+/* --- Django Messages Styling --- */
+.messages {
+    margin-bottom: 20px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* 'error' tag is automatically added by messages.error */
+.alert-error {
+    background-color: #f8d7da; /* A light red background */
+    color: #721c24; /* A dark red text color */
+    border: 1px solid #f5c6cb;
+}
+.alert-success {
+    background-color: #d4edda; /* A light green background */
+    color: #155724; /* A dark green text color */
+    border: 1px solid #c3e6cb;
+}

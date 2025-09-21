@@ -1,0 +1,179 @@
+/* --- Order Status Page Theme --- */
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.status-container {
+    max-width: 500px;
+    width: 100%;
+}
+
+.status-card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    text-align: center;
+    animation: fade-in 0.5s ease-out forwards;
+}
+
+/* Header Section */
+.status-header {
+    margin-bottom: 30px;
+}
+
+.status-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.status-icon svg {
+    width: 40px;
+    height: 40px;
+}
+
+/* Icon Color States */
+.status-icon.pending { background-color: #ebf8ff; color: #3182ce; }
+.status-icon.accepted { background-color: #f0fff4; color: #38a169; }
+.status-icon.cancelled { background-color: #fff5f5; color: #e53e3e; }
+
+
+.status-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a202c;
+    margin: 0 0 10px;
+}
+
+.status-header p {
+    font-size: 1rem;
+    color: #718096;
+    line-height: 1.5;
+}
+
+/* Spinning Animation for Loader Icon */
+.spin {
+    animation: spin 1.5s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Timer Section */
+.timer-container {
+    background-color: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.timer-container p {
+    margin: 0 0 10px;
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+.timer {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #3182ce;
+}
+
+/* Order Summary Section */
+.order-summary {
+    text-align: left;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 30px;
+    margin-bottom: 30px;
+}
+
+.order-summary h2 {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #4a5568;
+    margin: 0 0 20px;
+    text-transform: uppercase;
+}
+
+.token-number {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    color: #718096;
+}
+.token-number strong {
+    color: #2d3748;
+}
+
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px;
+}
+
+.item-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+.item-list li:last-child {
+    border-bottom: none;
+}
+
+.total-bill {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    padding-top: 15px;
+    border-top: 2px solid #e2e8f0;
+}
+
+/* Back to Menu Button */
+.back-to-menu-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 15px;
+    background-color: #3182ce;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.back-to-menu-btn:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Keyframe animation for the card appearing */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-out {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}

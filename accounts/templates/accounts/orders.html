@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | Campus Canteen</title>
+    
+    <link rel="stylesheet" href="{% static 'accounts/css/orders.css' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div class="orders-container">
+        <header class="orders-header">
+            <h1>Order Management</h1>
+            <a href="{% url 'dashboard' %}" class="back-link">&larr; Back to Dashboard</a>
+        </header>
+
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">All Orders</button>
+            <button class="filter-btn" data-filter="pending">Pending</button>
+            <button class="filter-btn" data-filter="accepted">Accepted</button>
+            <button class="filter-btn" data-filter="preparing">Preparing</button>
+            <button class="filter-btn" data-filter="ready">Ready</button>
+            <button class="filter-btn" data-filter="delivered">Completed</button>
+        </div>
+
+        <main class="order-list">
+            {% for order in orders %}
+            <div class="order-card" data-status="{{ order.status }}" id="order-card-{{ order.id }}">
+                <div class="card-header">
+                    <h3>Token: {{ order.token|stringformat:".8s" }}...</h3>
+                    <div class="header-actions">
+                        <span class="status status-{{ order.status }}">{{ order.get_status_display }}</span>
+                        <form action="{% url 'delete_order' order.id %}" method="POST" onsubmit="return confirm('Are you sure you want to permanently delete this order?');">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-delete-icon">
+                                <i data-feather="trash-2"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="info-item">
+                        <span class="info-label">Total Bill:</span>
+                        <span class="info-value">₹{{ order.total_bill }}</span>
+                    </div>
+                    <div class="info-item items-summary">
+                        <span class="info-label">Items:</span>
+                        <span class="info-value">
+                            {% for item in order.items.all %}
+                                {{ item.quantity }} x {{ item.menu_item.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    {% if order.status == 'pending' %}
+                        <button data-url="{% url 'update_order_status' order.id 'accepted' %}" class="action-btn btn-accept">Accept Order</button>
+                        <!-- Added Decline Button -->
+                        <button data-url="{% url 'update_order_status' order.id 'cancelled' %}" class="action-btn btn-decline">Decline</button>
+                    {% elif order.status == 'accepted' %}
+                        <button data-url="{% url 'update_order_status' order.id 'preparing' %}" class="action-btn btn-prepare">Mark as Preparing</button>
+                    {% elif order.status == 'preparing' %}
+                        <button data-url="{% url 'update_order_status' order.id 'ready' %}" class="action-btn btn-ready">Mark as Ready</button>
+                    {% elif order.status == 'ready' %}
+                        <button data-url="{% url 'update_order_status' order.id 'delivered' %}" class="action-btn btn-delivered">Mark as Delivered</button>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <p class="text-center">No orders found.</p>
+            {% endfor %}
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const orderCards = document.querySelectorAll('.order-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const filter = button.dataset.filter;
+                    orderCards.forEach(card => {
+                        if (filter === 'all' || card.dataset.status === filter) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const actionButtons = document.querySelectorAll('.action-btn');
+            const csrfToken = '{{ csrf_token }}'; 
+
+            actionButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    const url = button.dataset.url;
+
+                    fetch(url, {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': csrfToken,
+                            'Content-Type': 'application/json'
+                        }
+                    })
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        if (data.success) {
+                            window.location.reload();
+                        } else {
+                            alert('Error updating status: ' + data.error);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('There was a problem with the fetch operation:', error);
+                        alert('An error occurred. Please try again.');
+                    });
+                });
+            });
+        });
+        
+        feather.replace();
+    </script>
+</body>
+</html>

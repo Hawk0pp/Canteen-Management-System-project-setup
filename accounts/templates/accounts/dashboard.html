@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Canteen</title>
+    
+    <link rel="stylesheet" href="{% static 'accounts/css/dashboard.css' %}">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>Welcome, {{ user.username|capfirst }}</h1>
+            <p>Select an option below to manage the canteen.</p>
+            
+            <a href="{% url 'logout' %}" class="btn-logout">
+                <i data-feather="log-out"></i> Logout
+            </a>
+        </header>
+
+        <main class="card-container">
+            <!-- Card to ADD new items (formerly Manage Menu) -->
+            <a href="{% url 'menu' %}" class="card">
+                <div class="card-icon">
+                    <i data-feather="plus-circle"></i>
+                </div>
+                <h2>Add New Item</h2>
+                <p>Add a new food or drink item to the menu.</p>
+            </a>
+
+            <!-- NEW Card to VIEW and EDIT existing items -->
+            <a href="{% url 'manage_menu' %}" class="card">
+                <div class="card-icon">
+                    <i data-feather="edit"></i>
+                </div>
+                <h2>View & Edit Menu</h2>
+                <p>Update prices, availability, and details of existing items.</p>
+            </a>
+
+            <!-- Order Management Card -->
+            <a href="{% url 'orders' %}" class="card">
+                <div class="card-icon">
+                    <i data-feather="shopping-bag"></i>
+                </div>
+                <h2>View Orders</h2>
+                <p>Check incoming and past customer orders.</p>
+            </a>
+        </main>
+    </div>
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
