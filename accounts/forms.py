@@ -9,7 +9,7 @@ class RegisterForm(UserCreationForm):
         model = User
         fields = ["username", "email", "password1", "password2"]
 
-# In accounts/forms.py
+
 
 from django import forms
 from .models import MenuItem
