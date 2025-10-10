@@ -15,7 +15,7 @@ class MenuItem(models.Model):
 from django.contrib.auth.models import User
 import uuid
 
-# ... your MenuItem model is up here ...
+
 
 class Order(models.Model):
     STATUS_CHOICES = (
