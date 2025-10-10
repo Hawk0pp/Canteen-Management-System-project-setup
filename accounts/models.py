@@ -11,7 +11,7 @@ class MenuItem(models.Model):
         return self.name
     
 
-# In accounts/models.py
+
 from django.contrib.auth.models import User
 import uuid
 
