@@ -66,7 +66,7 @@ def manage_menu_view(request):
     context = {'menu_items': items}
     return render(request, 'accounts/manage_menu.html', context)
 
-# In accounts/views.py
+
 
 @login_required
 def orders_view(request):
@@ -80,7 +80,7 @@ def orders_view(request):
 
 # --- Customer-Facing Views ---
 
-# In accounts/views.py
+
 
 def itemlist_view(request):
     # Get all available items and convert them into a list of dictionaries
@@ -93,7 +93,7 @@ def itemlist_view(request):
     }
     return render(request, 'accounts/itemlist.html', context)
 
-# In accounts/views.py
+
 from django.shortcuts import render, redirect, get_object_or_404
 # ... other imports
 
@@ -137,7 +137,7 @@ def toggle_availability_view(request, item_id):
     return redirect('manage_menu')
 
 
-# In accounts/views.py
+
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import json
@@ -176,7 +176,7 @@ def place_order_view(request):
 
     return JsonResponse({'error': 'Invalid request method'}, status=400)
 
-# In accounts/views.py
+
 from django.shortcuts import render, get_object_or_404
 # ... other imports
 
@@ -190,7 +190,7 @@ def order_status_view(request, token):
     }
     return render(request, 'accounts/order_status.html', context)
 
-# In accounts/views.py
+
 from django.http import JsonResponse
 
 @login_required
@@ -198,14 +198,12 @@ def check_order_status_view(request, token):
     order = get_object_or_404(Order, token=token, user=request.user)
     return JsonResponse({'status': order.status})
 
-# In accounts/views.py
 
-# In accounts/views.py
 from django.http import JsonResponse # Make sure this is imported
 
-# In accounts/views.py
 
-# In accounts/views.py
+
+
 from django.http import JsonResponse # Make sure this is imported
 
 @login_required
@@ -224,10 +222,10 @@ def update_order_status_view(request, order_id, new_status):
             
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=400)
 
-# In accounts/views.py
+
 from django.http import JsonResponse # Make sure this is imported
 
-# In accounts/views.py
+
 
 @login_required
 def delete_order_view(request, order_id):
