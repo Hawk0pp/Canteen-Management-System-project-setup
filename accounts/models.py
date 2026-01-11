@@ -11,11 +11,11 @@ class MenuItem(models.Model):
         return self.name
     
 
-# In accounts/models.py
+
 from django.contrib.auth.models import User
 import uuid
 
-# ... your MenuItem model is up here ...
+
 
 class Order(models.Model):
     STATUS_CHOICES = (

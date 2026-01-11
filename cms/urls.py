@@ -21,10 +21,10 @@ from home import views as home_views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),           # Home page at "/"
-    path('accounts/', include('accounts.urls')),  # ✅
+    path('accounts/', include('accounts.urls')),  # 
 ]
 
-# Add this line at the very bottom
+
 from django.conf import settings             # Import settings
 from django.conf.urls.static import static # Import static
 

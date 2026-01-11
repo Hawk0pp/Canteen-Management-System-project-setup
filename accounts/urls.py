@@ -10,7 +10,7 @@
 from django.urls import path
 from . import views
 from django.contrib.auth import views as auth_views
-# In accounts/urls.py
+
 
 from django.urls import path
 from . import views
@@ -19,7 +19,7 @@ from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path("register/", views.register_view, name="register"),
-    # This is the corrected line that points to YOUR view function
+  
     path("login/", views.login_view, name="login"), 
     path("logout/", auth_views.LogoutView.as_view(next_page="/"), name="logout"),
     path("dashboard/", views.dashboard, name="dashboard"),
@@ -34,7 +34,7 @@ urlpatterns = [
     path('order-status/<uuid:token>/', views.order_status_view, name='order_status'),
     path('check-order-status/<uuid:token>/', views.check_order_status_view, name='check_order_status'),
     path('update-order-status/<int:order_id>/<str:new_status>/', views.update_order_status_view, name='update_order_status'),
-    # In accounts/urls.py
+   
     path('delete-order/<int:order_id>/', views.delete_order_view, name='delete_order'),
     
 ]

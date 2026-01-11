@@ -1,15 +1,13 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.shortcuts import render, redirect
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.serializers import serialize
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
 import json
 
 # Import your models and forms
-from .models import MenuItem, Order, OrderItem
+from .models import MenuItem
 from .forms import MenuItemForm
 
 # --- User Authentication Views ---
@@ -68,6 +66,8 @@ def manage_menu_view(request):
     context = {'menu_items': items}
     return render(request, 'accounts/manage_menu.html', context)
 
+
+
 @login_required
 def orders_view(request):
     # Fetch all orders and prefetch the related items to avoid extra database queries
@@ -80,6 +80,8 @@ def orders_view(request):
 
 # --- Customer-Facing Views ---
 
+
+
 def itemlist_view(request):
     # Get all available items and convert them into a list of dictionaries
     items = list(MenuItem.objects.filter(is_available=True).values(
@@ -90,6 +92,10 @@ def itemlist_view(request):
         'menu_items': items 
     }
     return render(request, 'accounts/itemlist.html', context)
+
+
+from django.shortcuts import render, redirect, get_object_or_404
+# ... other imports
 
 # View for EDITING an existing item
 @login_required
@@ -130,6 +136,13 @@ def toggle_availability_view(request, item_id):
     messages.success(request, f"Availability for '{item.name}' has been updated.")
     return redirect('manage_menu')
 
+
+
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+import json
+from .models import Order, OrderItem, MenuItem # Make sure all are imported
+
 @csrf_exempt # Use this for now to simplify API calls.
 @login_required
 def place_order_view(request):
@@ -163,6 +176,10 @@ def place_order_view(request):
 
     return JsonResponse({'error': 'Invalid request method'}, status=400)
 
+
+from django.shortcuts import render, get_object_or_404
+# ... other imports
+
 @login_required
 def order_status_view(request, token):
     # Find the specific order using the token, or show a 404 error if not found
@@ -173,10 +190,21 @@ def order_status_view(request, token):
     }
     return render(request, 'accounts/order_status.html', context)
 
+
+from django.http import JsonResponse
+
 @login_required
 def check_order_status_view(request, token):
     order = get_object_or_404(Order, token=token, user=request.user)
     return JsonResponse({'status': order.status})
+
+
+from django.http import JsonResponse # Make sure this is imported
+
+
+
+
+from django.http import JsonResponse # Make sure this is imported
 
 @login_required
 def update_order_status_view(request, order_id, new_status):
@@ -193,6 +221,11 @@ def update_order_status_view(request, order_id, new_status):
             return JsonResponse({'success': False, 'error': 'Invalid status'}, status=400)
             
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=400)
+
+
+from django.http import JsonResponse # Make sure this is imported
+
+
 
 @login_required
 def delete_order_view(request, order_id):
