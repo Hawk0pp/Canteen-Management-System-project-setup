@@ -1,13 +1,15 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.core.serializers import serialize
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 import json
 
 # Import your models and forms
-from .models import MenuItem
+from .models import MenuItem, Order, OrderItem
 from .forms import MenuItemForm
 
 # --- User Authentication Views ---
@@ -137,12 +139,6 @@ def toggle_availability_view(request, item_id):
     return redirect('manage_menu')
 
 
-
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-import json
-from .models import Order, OrderItem, MenuItem # Make sure all are imported
-
 @csrf_exempt # Use this for now to simplify API calls.
 @login_required
 def place_order_view(request):
@@ -190,21 +186,11 @@ def order_status_view(request, token):
     }
     return render(request, 'accounts/order_status.html', context)
 
-
-from django.http import JsonResponse
-
 @login_required
 def check_order_status_view(request, token):
     order = get_object_or_404(Order, token=token, user=request.user)
     return JsonResponse({'status': order.status})
 
-
-from django.http import JsonResponse # Make sure this is imported
-
-
-
-
-from django.http import JsonResponse # Make sure this is imported
 
 @login_required
 def update_order_status_view(request, order_id, new_status):
@@ -223,7 +209,6 @@ def update_order_status_view(request, order_id, new_status):
     return JsonResponse({'success': False, 'error': 'Invalid request method'}, status=400)
 
 
-from django.http import JsonResponse # Make sure this is imported
 
 
 
