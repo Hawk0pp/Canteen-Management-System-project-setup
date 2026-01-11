@@ -23,9 +23,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-qv)vh-6)*a#hoo_^r^_26z-(=1q@o0noxgbbs*5z&-mbynodk!'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*'] if DEBUG else ['your-vercel-app.vercel.app']  # Replace with your actual Vercel domain
 
 
 # Application definition
@@ -136,6 +136,10 @@ LOGOUT_REDIRECT_URL = "home"   # after logout, redirect here
 # In settings.py
 
 # ... all your other settings are up here
+
+# Static files (CSS, JavaScript, Images)
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Media files (user-uploaded content)
 MEDIA_URL = '/media/'
